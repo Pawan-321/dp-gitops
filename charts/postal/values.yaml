@@ -1,0 +1,33 @@
+image:
+  repository: set-in-env-values
+  tag: v0.1
+  pullPolicy: IfNotPresent
+ 
+postal:
+  webHostname: postal.local
+  webprotocol: http
+  smtpHostname: postal.local
+
+db:
+  host: set-in-env-values
+  username: postal
+
+secrets:
+  appSecretName: postal-secrets
+  signingKeyName: postal-signing-key
+
+web:
+  replicas: 1
+
+smtp:
+  replicas: 1
+
+worker:
+  replicas: 1
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 1Gi

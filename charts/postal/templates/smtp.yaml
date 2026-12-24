@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-smtp
+  labels:
+    app.kubernetes.io/name: postal
+    app.kubernetes.io/component: smtp
+spec:
+  replicas: {{ .Values.smtp.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: postal
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: smtp
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: postal
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: smtp
+    spec:
+      containers:
+        - name: smtp
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["postal", "smtp-server"]
+          ports:
+            - name: smtp
+              containerPort: 2525
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-config
+            - secretRef:
+                name: {{ .Values.secrets.appSecretName }}
+          volumeMounts:
+            - name: signing-key
+              mountPath: /secrets
+              readOnly: true
+          readinessProbe:
+            tcpSocket:
+              port: smtp
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: smtp
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: signing-key
+          secret:
+            secretName: {{ .Values.secrets.signingKeyName }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-smtp
+spec:
+  selector:
+    app.kubernetes.io/name: postal
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: smtp
+  ports:
+    - name: smtp
+      port: 25
+      targetPort: smtp
