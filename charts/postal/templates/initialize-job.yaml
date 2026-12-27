@@ -9,7 +9,7 @@ spec:
   backoffLimit: 4
   template:
     spec:
-      restartPolicy: OnFailure
+      restartPolicy: Never
       containers:
         - name: initialize
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
