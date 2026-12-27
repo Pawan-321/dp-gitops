@@ -5,7 +5,7 @@ image:
  
 postal:
   webHostname: postal.local
-  webprotocol: http
+  webProtocol: http
   smtpHostname: postal.local
 
 db:
