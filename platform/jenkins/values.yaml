@@ -1,0 +1,30 @@
+persistence:
+  storageClass: gp2
+
+serviceAccountAgent:
+  create: true
+  name: jenkins-agent
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::907538071888:role/dp-dev-jenkins-agent
+
+controller:
+  additionalPlugins:
+    - job-dsl
+  JCasC:
+    configScripts:
+      jobs: |
+        jobs:
+          - script: |
+              pipelineJob('dp-app') {
+                definition {
+                  cpsScm {
+                    scm {
+                      git {
+                        remote { url('https://github.com/pawan-321/dp-app.git') }
+                        branch('*/main')
+                      }
+                    }
+                    scriptPath('Jenkinsfile')
+                  }
+                }
+              }
