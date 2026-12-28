@@ -1,6 +1,6 @@
 image:
   repository: 907538071888.dkr.ecr.ap-southeast-2.amazonaws.com/dp-postal
-  tag: "57074fc"
+  tag: "79382a2"
 
 db:
   host: dp-dev-postal.ctgcoe4squa3.ap-southeast-2.rds.amazonaws.com
