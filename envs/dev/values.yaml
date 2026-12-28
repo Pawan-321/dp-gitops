@@ -4,3 +4,7 @@ image:
 
 db:
   host: dp-dev-postal.ctgcoe4squa3.ap-southeast-2.rds.amazonaws.com
+
+postal:
+  webHostname: postal.pawanachhami.com.np
+  webProtocol: https
